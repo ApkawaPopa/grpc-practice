@@ -35,13 +35,23 @@ public class FamilyDescriptionServiceImpl extends FamilyDescriptionServiceGrpc.F
             }
         }
 
-        var response = FamilyDescriptionResponse.newBuilder().setFamilyDescription(String.format(
-            "Parents description: %s; children description: %s",
-            parentsDescription,
-            childrenDescription
-        )).build();
+        for (int i = 0; i < 10000; i++) {
+            var response = FamilyDescriptionResponse.newBuilder().setFamilyDescription(String.format(
+                "Parents description: %s; children description: %s; iteration: %d",
+                parentsDescription,
+                childrenDescription,
+                i
+            )).build();
 
-        observer.onNext(response);
+            observer.onNext(response);
+
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
         observer.onCompleted();
     }
 }

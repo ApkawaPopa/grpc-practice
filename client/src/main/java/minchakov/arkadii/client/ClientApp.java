@@ -31,6 +31,9 @@ public class ClientApp {
 
         var response = stub.describeFamily(request);
 
-        System.out.println("Response description from server: " + response.getFamilyDescription());
+        while (response.hasNext()) {
+            System.out.println("Response description from server: " + response.next().getFamilyDescription());
+        }
+
     }
 }

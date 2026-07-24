@@ -10,6 +10,6 @@ public class ServerApp {
                                   .addService(new FamilyDescriptionServiceImpl())
                                   .build();
         server.start();
-        server.awaitTermination();;
+        server.awaitTermination();
     }
 }
