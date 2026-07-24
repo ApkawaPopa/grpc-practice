@@ -1,0 +1,25 @@
+syntax = "proto3";
+package minchakov.arkadii;
+
+message Parent {
+  string name = 1;
+  int32 age = 2;
+  repeated Child children = 3;
+}
+
+message Child {
+  string name = 1;
+  int32 age = 2;
+}
+
+message FamilyDescriptionRequest {
+  repeated Parent parents = 1;
+}
+
+message FamilyDescriptionResponse {
+  string familyDescription = 1;
+}
+
+service FamilyDescriptionService {
+  rpc describeFamily(FamilyDescriptionRequest) returns (FamilyDescriptionResponse);
+}
